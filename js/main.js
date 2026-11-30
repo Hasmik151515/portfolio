@@ -1,10 +1,3 @@
-/**
- * ============================================================================
- * MAIN PORTFOLIO CONTROLLER
- * Renders projects dynamically from `js/projects.js`, manages the project
- * details modal, navigation state, scroll reveals, and EmailJS contact form.
- * ============================================================================
- */
 
 document.addEventListener("DOMContentLoaded", () => {
   initCurrentYear();
@@ -17,9 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initContactForm();
 });
 
-/* --------------------------------------------------------------------------
-   1. FOOTER YEAR
-   -------------------------------------------------------------------------- */
+
 function initCurrentYear() {
   const yearEl = document.getElementById("current-year");
   if (yearEl) {
@@ -27,9 +18,7 @@ function initCurrentYear() {
   }
 }
 
-/* --------------------------------------------------------------------------
-   2. NAVBAR SCROLL & ACTIVE SECTION HIGHLIGHT
-   -------------------------------------------------------------------------- */
+
 function initNavbar() {
   const navbar = document.getElementById("navbar");
   const navLinks = document.querySelectorAll(".nav-link");
@@ -108,9 +97,7 @@ function initMobileMenu() {
   });
 }
 
-/* --------------------------------------------------------------------------
-   4. SUBTLE DESKTOP CURSOR SPOTLIGHT
-   -------------------------------------------------------------------------- */
+
 function initCursorGlow() {
   const cursorGlow = document.getElementById("cursor-glow");
   if (!cursorGlow || !window.matchMedia("(pointer: fine)").matches) return;
@@ -125,9 +112,6 @@ function initCursorGlow() {
   );
 }
 
-/* --------------------------------------------------------------------------
-   5. SCROLL REVEAL OBSERVER
-   -------------------------------------------------------------------------- */
 let revealObserver = null;
 
 function initScrollReveal() {
@@ -156,9 +140,6 @@ function initScrollReveal() {
   revealElements.forEach((el) => revealObserver.observe(el));
 }
 
-/* --------------------------------------------------------------------------
-   6. DYNAMIC PROJECTS RENDERING & FILTERING
-   -------------------------------------------------------------------------- */
 let activeFilter = "All";
 
 function initProjectsSection() {
@@ -365,9 +346,6 @@ function createProjectCardHTML(project, index) {
   `;
 }
 
-/* --------------------------------------------------------------------------
-   7. PROJECT DETAILS MODAL (DATA-DRIVEN)
-   -------------------------------------------------------------------------- */
 let lastFocusedElement = null;
 
 function initModalEvents() {
@@ -524,9 +502,6 @@ function closeProjectModal() {
   }
 }
 
-/* --------------------------------------------------------------------------
-   8. EMAILJS CONTACT FORM HANDLER
-   -------------------------------------------------------------------------- */
 const EMAILJS_CONFIG = {
   serviceId: "service_g8e1xrh",
   templateId: "template_hh9db6i",

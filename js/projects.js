@@ -1,18 +1,4 @@
-/**
- * ============================================================================
- * CENTRALIZED PROJECT DATA (Single Source of Truth)
- * ============================================================================
- * How to add a new project:
- * 1. Copy one object block below.
- * 2. Paste it into the `projects` array (separated by a comma).
- * 3. Update the fields (`id`, `title`, `category`, `description`, etc.).
- * 4. Optional fields:
- *    - `image`: Path to screenshot (e.g., "images/my-project.jpg"). Leave "" if none.
- *    - `githubUrl`: Link to GitHub repo. Leave "" if private or unavailable.
- *    - `liveUrl`: Link to live website. Leave "" if not deployed yet.
- *    - `featured`: Set to `true` to highlight the project and span full width on desktop.
- * ============================================================================
- */
+
 
 const projects = [
   {
