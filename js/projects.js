@@ -59,5 +59,47 @@ const projects = [
     githubUrl: "",
     featured: true,
     details: "Featuring an editorial dark aesthetic, champagne accents, responsive layouts, interactive project presentations, smooth animations, and a contact form integrated with EmailJS."
+},
+{
+  id: "finora",
+  title: "Finora",
+  category: "Web Application",
+  featured: true,
+
+  description: "A modern personal finance management application designed to help users track income, manage expenses, set monthly budgets, and understand their financial activity through interactive analytics.",
+
+  details: "Finora is a comprehensive personal finance management application built with React and TypeScript. It allows users to manage their financial activities through an intuitive dashboard, organize transactions, monitor budgets, and analyze spending habits. Firebase Authentication provides user registration and login, while Cloud Firestore stores user-specific financial data. The application also includes interactive charts, CSV export, multi-currency support, and a responsive interface with dark and light themes.",
+
+  image: "images/finora.png",
+
+  features: [
+    "Dashboard with balance, income, and expenses overview",
+    "Add, edit, and delete income and expense transactions",
+    "Interactive financial analytics and charts",
+    "Monthly budget creation and tracking",
+    "Monthly and yearly financial reports",
+    "User registration and login with Firebase Authentication",
+    "Secure user-specific data storage with Cloud Firestore",
+    "Dark and Light mode",
+    "Responsive design for mobile and desktop",
+    "Search and transaction filters",
+    "CSV export",
+    "Multi-currency support",
+    "Expense categories",
+    "Profile and account settings"
+  ],
+
+  technologies: [
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Firebase Authentication",
+    "Cloud Firestore",
+    "Recharts",
+    "React Router"
+  ],
+
+  live: "",
+  github: ""
 }
 ];
