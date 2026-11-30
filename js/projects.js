@@ -55,5 +55,23 @@ const projects = [
       "Responsive layout styled for fast, focused readability",
       "Modular JavaScript question bank for straightforward expansion"
     ]
-  }
+  },
+  {
+    id: "personal-portfolio",
+    title: "Hasmik Vardazaryan — Personal Portfolio",
+    category: "Personal Project",
+    description: "A personal portfolio website designed and developed to showcase my skills, selected projects, and professional identity.",
+    image: "images/portfolio.png",
+    technologies: [
+        "HTML5",
+        "CSS3",
+        "Tailwind CSS",
+        "JavaScript",
+        "EmailJS"
+    ],
+    liveUrl: "",
+    githubUrl: "",
+    featured: true,
+    details: "Featuring an editorial dark aesthetic, champagne accents, responsive layouts, interactive project presentations, smooth animations, and a contact form integrated with EmailJS."
+}
 ];
