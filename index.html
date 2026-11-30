@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal portfolio of Hasmik Vardazaryan — Web Developer and Translator building refined, functional digital experiences." />
+  <meta name="keywords" content="Hasmik Vardazaryan, Web Developer, Frontend Developer, Translator, Portfolio, JavaScript, React, TypeScript, Firebase" />
+  <meta name="author" content="Hasmik Vardazaryan" />
+  <meta name="theme-color" content="#070709" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hasmik Vardazaryan — Web Developer & Translator" />
+  <meta property="og:description" content="Explore web development projects, frontend engineering, and linguistic precision by Hasmik Vardazaryan." />
+  <meta property="og:image" content="images/hasmik-profile.jpg" />
+
+  <title>Hasmik Vardazaryan — Web Developer & Translator</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Instrument Serif & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Instrument Serif"', 'serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            obsidian: '#070709',
+            charcoal: '#0E0F13',
+            surface: '#14151B',
+            borderSubtle: 'rgba(255, 255, 255, 0.08)',
+            accentGold: '#D4AF37',
+            accentChampagne: '#E5D3B3',
+            accentIndigo: '#818CF8',
+          },
+          backgroundImage: {
+            'radial-glow': 'radial-gradient(circle at 50% 0%, rgba(229, 211, 179, 0.08) 0%, rgba(7, 7, 9, 0) 65%)',
+          },
+          animation: {
+            'pulse-subtle': 'pulseSubtle 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            pulseSubtle: {
+              '0%, 100%': { opacity: 0.4 },
+              '50%': { opacity: 0.85 },
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="selection:bg-accentChampagne selection:text-obsidian">
+
+  <!-- Skip to Content Link for Keyboard Accessibility -->
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:rounded-lg focus:bg-accentChampagne focus:text-obsidian focus:font-semibold">
+    Skip to main content
+  </a>
+
+  <!-- Subtle Noise Grain & Ambient Cursor Glow -->
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div id="cursor-glow" class="cursor-glow hidden md:block" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-5">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 flex items-center justify-between">
+      <!-- Brand Monogram / Name -->
+      <a href="#top" class="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-accentChampagne rounded-full pr-2" aria-label="Hasmik Vardazaryan Home">
+        <span class="w-9 h-9 rounded-full border border-white/15 bg-white/[0.03] flex items-center justify-center font-serif italic text-lg text-accentChampagne group-hover:border-accentChampagne/60 group-hover:bg-accentChampagne/10 transition-all duration-300">
+          H
+        </span>
+        <span class="text-sm font-medium tracking-wide text-zinc-200 group-hover:text-white transition-colors">
+          Hasmik Vardazaryan
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden md:flex items-center gap-7 lg:gap-8" aria-label="Primary Navigation">
+        <a href="#about" class="nav-link text-xs uppercase tracking-[0.16em] text-zinc-400 hover:text-accentChampagne transition-colors py-1">About</a>
+        <a href="#journey" class="nav-link text-xs uppercase tracking-[0.16em] text-zinc-400 hover:text-accentChampagne transition-colors py-1">Journey</a>
+        <a href="#skills" class="nav-link text-xs uppercase tracking-[0.16em] text-zinc-400 hover:text-accentChampagne transition-colors py-1">Skills</a>
+        <a href="#projects" class="nav-link text-xs uppercase tracking-[0.16em] text-zinc-400 hover:text-accentChampagne transition-colors py-1">Projects</a>
+        <a href="#services" class="nav-link text-xs uppercase tracking-[0.16em] text-zinc-400 hover:text-accentChampagne transition-colors py-1">Services</a>
+        <a href="#contact" class="ml-2 px-5 py-2.5 rounded-full text-xs font-medium uppercase tracking-[0.14em] bg-white/[0.06] text-white border border-white/10 hover:bg-accentChampagne hover:text-obsidian hover:border-accentChampagne transition-all duration-300">
+          Contact
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Toggle Button -->
+      <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-zinc-200 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-accentChampagne" aria-label="Open Navigation Menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 7h16M4 17h16" />
+        </svg>
+        <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="md:hidden hidden bg-obsidian/95 backdrop-blur-2xl border-b border-white/10 px-6 pt-4 pb-8">
+      <nav class="flex flex-col space-y-3" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-nav-link text-base font-medium text-zinc-300 hover:text-accentChampagne py-2 border-b border-white/5">About Me</a>
+        <a href="#journey" class="mobile-nav-link text-base font-medium text-zinc-300 hover:text-accentChampagne py-2 border-b border-white/5">My Journey</a>
+        <a href="#skills" class="mobile-nav-link text-base font-medium text-zinc-300 hover:text-accentChampagne py-2 border-b border-white/5">Technical Skills</a>
+        <a href="#projects" class="mobile-nav-link text-base font-medium text-zinc-300 hover:text-accentChampagne py-2 border-b border-white/5">Projects</a>
+        <a href="#services" class="mobile-nav-link text-base font-medium text-zinc-300 hover:text-accentChampagne py-2 border-b border-white/5">What I Do</a>
+        <a href="#contact" class="mobile-nav-link mt-3 inline-flex justify-center items-center px-6 py-3.5 rounded-full text-sm font-semibold bg-accentChampagne text-obsidian">
+          Get in Touch
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="relative z-10">
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="top" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden bg-radial-glow">
+      <!-- Subtle Architectural Grid Backdrop -->
+      <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.025)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[size:4.5rem_4.5rem] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_40%,#000_65%,transparent_100%)] pointer-events-none" aria-hidden="true"></div>
+
+      <div class="max-w-7xl mx-auto px-6 sm:px-10 w-full relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <!-- Left Editorial Typography Column -->
+          <div class="lg:col-span-7 space-y-7">
+            <!-- Personal Identity Pill -->
+            <div class="reveal inline-flex items-center gap-3 px-4 py-2 rounded-full border border-white/10 bg-white/[0.03] backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-accentChampagne animate-pulse"></span>
+              <span class="text-xs sm:text-sm font-mono tracking-wide text-zinc-300">
+                Hasmik Vardazaryan &mdash; Web Developer &amp; Translator
+              </span>
+            </div>
+
+            <!-- Main Display Heading -->
+            <h1 class="reveal reveal-delay-1 text-4xl sm:text-6xl lg:text-[4.25rem] font-semibold tracking-tight leading-[1.06] text-white">
+              Building Digital Experiences <span class="font-serif italic font-normal text-accentChampagne">That Matter.</span>
+            </h1>
+
+            <!-- Clear Personal Introduction -->
+            <p class="reveal reveal-delay-2 text-base sm:text-lg text-zinc-400 max-w-2xl leading-relaxed font-light">
+              Hello, I’m <strong class="text-zinc-100 font-medium">Hasmik Vardazaryan</strong>. I design and build responsive, user-focused web applications with clean frontend architecture while bringing linguistic accuracy and clarity as a translator.
+            </p>
+
+            <!-- Dual CTA Buttons -->
+            <div class="reveal reveal-delay-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+              <a href="#projects" class="group inline-flex items-center justify-center gap-3 px-7 py-4 rounded-full bg-accentChampagne text-obsidian font-semibold text-sm tracking-wide hover:bg-white transition-all duration-300 shadow-[0_0_30px_rgba(229,211,179,0.18)]">
+                <span>View My Projects</span>
+                <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+              <a href="#about" class="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full border border-white/15 bg-white/[0.02] text-zinc-200 font-medium text-sm tracking-wide hover:border-accentChampagne/60 hover:bg-white/[0.05] hover:text-white transition-all duration-300">
+                <span>About Me</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Personal Editorial Identity Card -->
+          <div class="lg:col-span-5 flex justify-center lg:justify-end">
+            <div class="reveal reveal-delay-2 relative w-full max-w-[430px]">
+              <!-- Ambient Halo -->
+              <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-accentChampagne/15 via-indigo-500/10 to-transparent blur-3xl animate-pulse-subtle pointer-events-none" aria-hidden="true"></div>
+              
+              <!-- Developer Profile Frame -->
+              <div class="relative rounded-3xl border border-white/10 bg-charcoal/80 backdrop-blur-md p-6 sm:p-7 shadow-2xl space-y-6">
+                <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 border-b border-white/[0.07] pb-4">
+                  <span>DEVELOPER PROFILE</span>
+                  <span class="text-accentChampagne">HV // PORTFOLIO</span>
+                </div>
+
+                <!-- Mini Portrait & Identity Row -->
+                <div class="flex items-center gap-4">
+                  <div class="w-16 h-16 rounded-2xl overflow-hidden border border-accentChampagne/30 bg-surface shrink-0">
+                    <img
+                      src="images/hasmik-profile.jpg"
+                      alt="Portrait of Hasmik Vardazaryan"
+                      class="w-full h-full object-cover object-top"
+                      onerror="this.parentElement.innerHTML='<div class=\'w-full h-full flex items-center justify-center font-serif italic text-2xl text-accentChampagne\'>HV</div>'"
+                    />
+                  </div>
+                  <div>
+                    <h2 class="text-lg font-semibold text-white">Hasmik Vardazaryan</h2>
+                    <p class="text-xs font-mono text-accentChampagne mt-0.5">Web Developer &amp; Translator</p>
+                  </div>
+                </div>
+
+                <!-- Core Focus Summary -->
+                <div class="space-y-3 pt-1">
+                  <div class="flex items-center justify-between text-xs py-2.5 px-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                    <span class="text-zinc-400">Primary Focus</span>
+                    <span class="text-zinc-200 font-medium">Frontend &amp; Web Apps</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs py-2.5 px-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                    <span class="text-zinc-400">Core Stack</span>
+                    <span class="text-zinc-200 font-mono text-[11px]">JS • React • TS • Firebase</span>
+                  </div>
+                  <div class="flex items-center justify-between text-xs py-2.5 px-3.5 rounded-xl bg-white/[0.02] border border-white/[0.06]">
+                    <span class="text-zinc-400">Second Discipline</span>
+                    <span class="text-zinc-200 font-medium">Translation &amp; Localization</span>
+                  </div>
+                </div>
+
+                <div class="flex items-center justify-between border-t border-white/[0.07] pt-4 text-xs text-zinc-400">
+                  <span class="font-mono text-[11px] text-zinc-500">CODE • STRUCTURE • LANGUAGE</span>
+                  <a href="#contact" class="inline-flex items-center gap-1.5 text-[11px] text-accentChampagne hover:underline">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                    Open to collaborate
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Subtle Scroll Indicator -->
+      <a href="#about" aria-label="Scroll down to About section" class="hidden sm:flex flex-col items-center gap-2 absolute bottom-8 left-1/2 -translate-x-1/2 text-zinc-500 hover:text-accentChampagne transition-colors">
+        <span class="text-[10px] font-mono uppercase tracking-[0.25em]">Scroll</span>
+        <span class="w-px h-10 bg-gradient-to-b from-zinc-500 to-transparent"></span>
+      </a>
+    </section>
+
+    <!-- ==================== 2. ABOUT ME SECTION (WITH PERSONAL PORTRAIT) ==================== -->
+    <section id="about" class="py-24 sm:py-32 border-t border-white/[0.06] relative">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+          
+          <!-- Editorial Portrait Column -->
+          <div class="lg:col-span-5 reveal">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <!-- Subtle Offset Decorative Frame -->
+              <div class="absolute -inset-3 rounded-[2rem] border border-accentChampagne/20 bg-gradient-to-b from-accentChampagne/[0.05] to-transparent pointer-events-none" aria-hidden="true"></div>
+              
+              <!-- Portrait Container -->
+              <figure class="portrait-frame relative rounded-[1.75rem] overflow-hidden bg-charcoal border border-white/10 shadow-[0_25px_70px_-15px_rgba(0,0,0,0.85)]">
+                <div class="aspect-[4/4.3] w-full bg-charcoal overflow-hidden">
+                  <img
+                    src="images/hasmik-profile.jpg"
+                    alt="Hasmik Vardazaryan — Web Developer and Translator"
+                    class="w-full h-full object-cover object-top transition-transform duration-700 ease-out hover:scale-[1.02]"
+                    loading="eager"
+                  />
+                </div>
+                <!-- Subtle Editorial Caption Strip -->
+                <figcaption class="px-5 py-4 bg-charcoal/95 border-t border-white/[0.08] flex items-center justify-between">
+                  <div>
+                    <span class="block text-sm font-medium text-white">Hasmik Vardazaryan</span>
+                    <span class="block text-xs text-zinc-400">Web Developer &amp; Translator</span>
+                  </div>
+                  <span class="text-[11px] font-mono uppercase tracking-widest text-accentChampagne px-2.5 py-1 rounded-full border border-accentChampagne/25 bg-accentChampagne/[0.06]">
+                    Portfolio
+                  </span>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Editorial Narrative Column -->
+          <div class="lg:col-span-7 space-y-6 reveal reveal-delay-1">
+            <div>
+              <p class="text-xs font-mono uppercase tracking-[0.22em] text-accentChampagne mb-3">01 / About Me</p>
+              <h2 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-semibold tracking-tight text-white leading-tight">
+                Crafting thoughtful interfaces with <span class="font-serif italic font-normal text-accentChampagne">clarity &amp; purpose.</span>
+              </h2>
+            </div>
+
+            <p class="text-lg sm:text-xl text-zinc-200 leading-relaxed font-normal">
+              I am passionate about web development, modern technologies, problem-solving, and creating useful digital experiences that feel intuitive to navigate.
+            </p>
+            <p class="text-base text-zinc-400 leading-relaxed">
+              My work lives at the intersection of clean frontend engineering and functional application design. Whether structuring an interactive educational platform or translating complex concepts into accessible user flows, I focus on precision, maintainability, and thoughtful attention to detail.
+            </p>
+            <p class="text-base text-zinc-400 leading-relaxed">
+              Alongside building modern web interfaces and cloud-connected applications, my background as a translator sharpens how I approach communication—ensuring that every interface speaks clearly, naturally, and intentionally to the people using it.
+            </p>
+
+            <!-- Core Pillars Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+              <div class="p-5 rounded-2xl border border-white/[0.07] bg-white/[0.02]">
+                <span class="text-xs font-mono text-accentChampagne block mb-2">01 // ARCHITECTURE</span>
+                <h3 class="text-sm font-semibold text-white mb-1">Clean &amp; Semantic Code</h3>
+                <p class="text-xs text-zinc-400 leading-relaxed">Structured, maintainable frontend foundations built for accessibility and reliability.</p>
+              </div>
+              <div class="p-5 rounded-2xl border border-white/[0.07] bg-white/[0.02]">
+                <span class="text-xs font-mono text-accentChampagne block mb-2">02 // FUNCTIONALITY</span>
+                <h3 class="text-sm font-semibold text-white mb-1">Interactive Web Apps</h3>
+                <p class="text-xs text-zinc-400 leading-relaxed">Dynamic user experiences powered by modern JavaScript, React, and Firebase services.</p>
+              </div>
+              <div class="p-5 rounded-2xl border border-white/[0.07] bg-white/[0.02]">
+                <span class="text-xs font-mono text-accentChampagne block mb-2">03 // COMMUNICATION</span>
+                <h3 class="text-sm font-semibold text-white mb-1">Linguistic Precision</h3>
+                <p class="text-xs text-zinc-400 leading-relaxed">Accurate translation and clear content presentation tailored to diverse audiences.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. MY JOURNEY SECTION ==================== -->
+    <section id="journey" class="py-24 sm:py-32 border-t border-white/[0.06] bg-charcoal/30 relative">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          <!-- Section Heading -->
+          <div class="lg:col-span-4 lg:sticky lg:top-28 reveal">
+            <p class="text-xs font-mono uppercase tracking-[0.22em] text-accentChampagne mb-3">02 / My Journey</p>
+            <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-white leading-tight">
+              Evolution as a <span class="font-serif italic font-normal text-zinc-300">Web Developer.</span>
+            </h2>
+            <p class="text-sm sm:text-base text-zinc-400 mt-4 leading-relaxed">
+              How my focus grew from foundational web standards into full-featured interactive applications backed by cloud infrastructure.
+            </p>
+          </div>
+
+          <!-- Vertical Editorial Progression -->
+          <div class="lg:col-span-8 relative">
+            <div class="border-l border-white/10 pl-7 sm:pl-10 space-y-10">
+              
+              <!-- Step 1 -->
+              <article class="relative reveal">
+                <span class="absolute -left-[35px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-obsidian border-2 border-accentChampagne"></span>
+                <span class="text-xs font-mono uppercase tracking-widest text-accentChampagne">Stage 01 &mdash; Foundations</span>
+                <h3 class="text-xl font-semibold text-white mt-1.5 mb-2">Learning Web Development Fundamentals</h3>
+                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                  Started by mastering how the web works from the ground up—writing clean, semantic HTML5, crafting responsive layouts with CSS3, and understanding browser behavior, typography, and accessible page structure.
+                </p>
+              </article>
+
+              <!-- Step 2 -->
+              <article class="relative reveal reveal-delay-1">
+                <span class="absolute -left-[35px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-obsidian border-2 border-accentChampagne/80"></span>
+                <span class="text-xs font-mono uppercase tracking-widest text-accentChampagne">Stage 02 &mdash; Frontend Engineering</span>
+                <h3 class="text-xl font-semibold text-white mt-1.5 mb-2">Working with Modern Frontend Technologies</h3>
+                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                  Expanded into modern JavaScript, utility-first styling with Tailwind CSS, component-based architecture in React, and static typing with TypeScript to write clearer, more predictable code.
+                </p>
+              </article>
+
+              <!-- Step 3 -->
+              <article class="relative reveal reveal-delay-1">
+                <span class="absolute -left-[35px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-obsidian border-2 border-accentChampagne/80"></span>
+                <span class="text-xs font-mono uppercase tracking-widest text-accentChampagne">Stage 03 &mdash; Interactivity</span>
+                <h3 class="text-xl font-semibold text-white mt-1.5 mb-2">Building Interactive Web Applications</h3>
+                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                  Moved beyond static pages to engineer dynamic user interfaces—managing application state, user input, interactive quizzes, and responsive navigation flows focused on usability.
+                </p>
+              </article>
+
+              <!-- Step 4 -->
+              <article class="relative reveal reveal-delay-2">
+                <span class="absolute -left-[35px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-obsidian border-2 border-accentChampagne/80"></span>
+                <span class="text-xs font-mono uppercase tracking-widest text-accentChampagne">Stage 04 &mdash; Cloud &amp; Data</span>
+                <h3 class="text-xl font-semibold text-white mt-1.5 mb-2">Learning Backend Concepts &amp; Firebase</h3>
+                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                  Integrated backend capabilities into frontend applications using Firebase, implementing user authentication workflows with Firebase Authentication and structured cloud data persistence with Firestore.
+                </p>
+              </article>
+
+              <!-- Step 5 -->
+              <article class="relative reveal reveal-delay-2">
+                <span class="absolute -left-[35px] sm:-left-[47px] top-1.5 w-3.5 h-3.5 rounded-full bg-accentChampagne shadow-[0_0_12px_rgba(229,211,179,0.6)]"></span>
+                <span class="text-xs font-mono uppercase tracking-widest text-accentChampagne">Stage 05 &mdash; Real-World Practice</span>
+                <h3 class="text-xl font-semibold text-white mt-1.5 mb-2">Developing Practical Personal Projects</h3>
+                <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                  Applying engineering and translation skills together to build complete, purpose-driven platforms—such as educational web applications—from initial concept and UI structure to live deployment.
+                </p>
+              </article>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. TECHNICAL SKILLS SECTION ==================== -->
+    <section id="skills" class="py-24 sm:py-32 border-t border-white/[0.06] bg-charcoal/50">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10">
+        
+        <!-- Header -->
+        <div class="max-w-2xl mb-16 reveal">
+          <p class="text-xs font-mono uppercase tracking-[0.22em] text-accentChampagne mb-3">03 / Technical Stack</p>
+          <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+            Technologies I Work With
+          </h2>
+          <p class="text-zinc-400 text-base mt-4 leading-relaxed">
+            A focused set of frontend and cloud technologies I use to build responsive, structured, and reliable web applications.
+          </p>
+        </div>
+
+        <!-- Categorized Stack Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+          
+          <!-- Frontend Development -->
+          <div class="lg:col-span-7 spotlight-card rounded-3xl p-7 sm:p-9 reveal">
+            <div class="flex items-center justify-between border-b border-white/[0.07] pb-5 mb-7">
+              <div>
+                <span class="text-xs font-mono uppercase tracking-widest text-accentChampagne">Category 01</span>
+                <h3 class="text-xl font-semibold text-white mt-1">Frontend Development</h3>
+              </div>
+              <span class="text-xs font-mono text-zinc-500 px-3 py-1 rounded-full border border-white/10">Client-Side</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <!-- HTML5 -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-accentChampagne/40 hover:bg-white/[0.04] transition-all duration-300">
+                <div class="w-11 h-11 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-orange-400 font-mono text-xs font-bold shrink-0">
+                  &lt;/&gt;
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold text-white group-hover:text-accentChampagne transition-colors">HTML5</h4>
+                  <p class="text-xs text-zinc-400">Semantic markup &amp; accessible structure</p>
+                </div>
+              </div>
+
+              <!-- CSS3 -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-accentChampagne/40 hover:bg-white/[0.04] transition-all duration-300">
+                <div class="w-11 h-11 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400 font-mono text-xs font-bold shrink-0">
+                  #CSS
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold text-white group-hover:text-accentChampagne transition-colors">CSS3</h4>
+                  <p class="text-xs text-zinc-400">Responsive Grid, Flexbox &amp; transitions</p>
+                </div>
+              </div>
+
+              <!-- Tailwind CSS -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-accentChampagne/40 hover:bg-white/[0.04] transition-all duration-300">
+                <div class="w-11 h-11 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 font-mono text-xs font-bold shrink-0">
+                  TW
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold text-white group-hover:text-accentChampagne transition-colors">Tailwind CSS</h4>
+                  <p class="text-xs text-zinc-400">Utility-first responsive UI systems</p>
+                </div>
+              </div>
+
+              <!-- JavaScript -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-accentChampagne/40 hover:bg-white/[0.04] transition-all duration-300">
+                <div class="w-11 h-11 rounded-xl bg-yellow-500/10 border border-yellow-500/20 flex items-center justify-center text-yellow-300 font-mono text-xs font-bold shrink-0">
+                  JS
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold text-white group-hover:text-accentChampagne transition-colors">JavaScript</h4>
+                  <p class="text-xs text-zinc-400">ES6+, DOM logic &amp; async workflows</p>
+                </div>
+              </div>
+
+              <!-- React -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-accentChampagne/40 hover:bg-white/[0.04] transition-all duration-300">
+                <div class="w-11 h-11 rounded-xl bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400 font-mono text-xs font-bold shrink-0">
+                  JSX
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold text-white group-hover:text-accentChampagne transition-colors">React</h4>
+                  <p class="text-xs text-zinc-400">Component-driven interactive interfaces</p>
+                </div>
+              </div>
+
+              <!-- TypeScript -->
+              <div class="group flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-accentChampagne/40 hover:bg-white/[0.04] transition-all duration-300">
+                <div class="w-11 h-11 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 font-mono text-xs font-bold shrink-0">
+                  TS
+                </div>
+                <div>
+                  <h4 class="text-sm font-semibold text-white group-hover:text-accentChampagne transition-colors">TypeScript</h4>
+                  <p class="text-xs text-zinc-400">Typed JavaScript for maintainable code</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Backend & Cloud Services -->
+          <div class="lg:col-span-5 spotlight-card rounded-3xl p-7 sm:p-9 flex flex-col justify-between reveal reveal-delay-1">
+            <div>
+              <div class="flex items-center justify-between border-b border-white/[0.07] pb-5 mb-7">
+                <div>
+                  <span class="text-xs font-mono uppercase tracking-widest text-accentChampagne">Category 02</span>
+                  <h3 class="text-xl font-semibold text-white mt-1">Backend &amp; Services</h3>
+                </div>
+                <span class="text-xs font-mono text-zinc-500 px-3 py-1 rounded-full border border-white/10">Cloud</span>
+              </div>
+
+              <div class="space-y-4">
+                <!-- Firebase -->
+                <div class="group flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-accentChampagne/40 hover:bg-white/[0.04] transition-all duration-300">
+                  <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400 font-mono text-xs font-bold shrink-0">
+                    FB
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-semibold text-white group-hover:text-accentChampagne transition-colors">Firebase</h4>
+                    <p class="text-xs text-zinc-400">Application hosting &amp; cloud backend integration</p>
+                  </div>
+                </div>
+
+                <!-- Firebase Authentication -->
+                <div class="group flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-accentChampagne/40 hover:bg-white/[0.04] transition-all duration-300">
+                  <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-mono text-xs font-bold shrink-0">
+                    AUTH
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-semibold text-white group-hover:text-accentChampagne transition-colors">Firebase Authentication</h4>
+                    <p class="text-xs text-zinc-400">Secure sign-in, session handling &amp; user access</p>
+                  </div>
+                </div>
+
+                <!-- Firestore -->
+                <div class="group flex items-center gap-4 p-4 rounded-2xl bg-white/[0.02] border border-white/[0.06] hover:border-accentChampagne/40 hover:bg-white/[0.04] transition-all duration-300">
+                  <div class="w-11 h-11 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center text-rose-400 font-mono text-xs font-bold shrink-0">
+                    DB
+                  </div>
+                  <div>
+                    <h4 class="text-sm font-semibold text-white group-hover:text-accentChampagne transition-colors">Firestore</h4>
+                    <p class="text-xs text-zinc-400">Cloud NoSQL data modeling &amp; real-time sync</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-7 pt-5 border-t border-white/[0.07] flex items-center justify-between text-xs text-zinc-500 font-mono">
+              <span>FRONTEND + CLOUD</span>
+              <span class="text-zinc-400">End-to-End Web Delivery</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. DYNAMIC PROJECTS SECTION ==================== -->
+    <section id="projects" class="py-24 sm:py-32 border-t border-white/[0.06] relative">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10">
+        
+        <!-- Section Header & Filter Controls -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div class="max-w-2xl">
+            <p class="text-xs font-mono uppercase tracking-[0.22em] text-accentChampagne mb-3">04 / Selected Work</p>
+            <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+              Featured &amp; Personal Projects
+            </h2>
+            <p class="text-zinc-400 text-base mt-4 leading-relaxed">
+              Web applications and interactive tools built with clean code, thoughtful UX, and practical functionality. Click any project to inspect its full details.
+            </p>
+          </div>
+
+          <!-- Dynamic Category Filter Bar (Auto-populated from js/projects.js) -->
+          <div id="project-filters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by category">
+            <!-- Filter buttons injected dynamically -->
+          </div>
+        </div>
+
+        <!-- Dynamic Projects Grid Container (Auto-populated from js/projects.js) -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-8" aria-live="polite">
+          <noscript>
+            <p class="text-zinc-400 text-sm">Please enable JavaScript to view the interactive project showcase.</p>
+          </noscript>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 6. SERVICES / WHAT I DO SECTION ==================== -->
+    <section id="services" class="py-24 sm:py-32 border-t border-white/[0.06] bg-charcoal/40">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10">
+        <div class="max-w-2xl mb-16 reveal">
+          <p class="text-xs font-mono uppercase tracking-[0.22em] text-accentChampagne mb-3">05 / What I Do</p>
+          <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-white">
+            Disciplines &amp; Capabilities
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Service 1 -->
+          <div class="spotlight-card rounded-3xl p-8 reveal">
+            <span class="text-xs font-mono text-accentChampagne block mb-4">01 / WEB DEVELOPMENT</span>
+            <h3 class="text-xl font-semibold text-white mb-3">Responsive Frontend Development</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Building clean, accessible, mobile-first websites and interfaces using semantic HTML5, modern CSS3, Tailwind CSS, JavaScript, React, and TypeScript.
+            </p>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="spotlight-card rounded-3xl p-8 reveal reveal-delay-1">
+            <span class="text-xs font-mono text-accentChampagne block mb-4">02 / WEB APPLICATIONS</span>
+            <h3 class="text-xl font-semibold text-white mb-3">Interactive Cloud-Backed Apps</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Developing functional web applications with user authentication, structured data storage, and dynamic interfaces powered by Firebase Authentication and Firestore.
+            </p>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="spotlight-card rounded-3xl p-8 reveal reveal-delay-2">
+            <span class="text-xs font-mono text-accentChampagne block mb-4">03 / TRANSLATION</span>
+            <h3 class="text-xl font-semibold text-white mb-3">Translation &amp; Content Clarity</h3>
+            <p class="text-sm text-zinc-400 leading-relaxed">
+              Delivering accurate, context-aware translations and clear written communication that bridges language barriers across digital and editorial content.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. CONTACT SECTION ==================== -->
+    <section id="contact" class="py-24 sm:py-32 border-t border-white/[0.06] relative">
+      <div class="max-w-7xl mx-auto px-6 sm:px-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          
+          <!-- Left Contact Details -->
+          <div class="lg:col-span-5 space-y-6 reveal">
+            <p class="text-xs font-mono uppercase tracking-[0.22em] text-accentChampagne">06 / Contact</p>
+            <h2 class="text-3xl sm:text-5xl font-semibold tracking-tight text-white leading-tight">
+              Let’s build something <span class="font-serif italic font-normal text-accentChampagne">thoughtful together.</span>
+            </h2>
+            <p class="text-base text-zinc-400 leading-relaxed">
+              Whether you have a web development project, a translation inquiry, or would like to connect regarding my work, feel free to reach out.
+            </p>
+
+            <!-- Direct Channels (Replace placeholder URLs/emails with your real links) -->
+            <div class="space-y-3 pt-2">
+              <!-- Email -->
+              <div class="flex items-center justify-between p-4 rounded-2xl border border-white/[0.08] bg-white/[0.02]">
+                <div>
+                  <span class="block text-[11px] font-mono uppercase tracking-wider text-zinc-500">Email</span>
+                  <span class="text-sm text-zinc-200 font-mono">your.email@example.com</span>
+                </div>
+                <span class="text-[11px] font-mono text-zinc-500 px-2.5 py-1 rounded-md border border-white/10">Placeholder</span>
+              </div>
+
+              <!-- GitHub -->
+              <a href="https://github.com/your-github-username" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] hover:border-accentChampagne/40 transition-colors">
+                <div>
+                  <span class="block text-[11px] font-mono uppercase tracking-wider text-zinc-500">GitHub</span>
+                  <span class="text-sm text-zinc-200 group-hover:text-accentChampagne transition-colors">github.com/your-github-username</span>
+                </div>
+                <span class="text-[11px] font-mono text-zinc-500 px-2.5 py-1 rounded-md border border-white/10">Placeholder</span>
+              </a>
+
+              <!-- LinkedIn -->
+              <a href="https://linkedin.com/in/your-linkedin-profile" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-4 rounded-2xl border border-white/[0.08] bg-white/[0.02] hover:border-accentChampagne/40 transition-colors">
+                <div>
+                  <span class="block text-[11px] font-mono uppercase tracking-wider text-zinc-500">LinkedIn</span>
+                  <span class="text-sm text-zinc-200 group-hover:text-accentChampagne transition-colors">linkedin.com/in/your-linkedin-profile</span>
+                </div>
+                <span class="text-[11px] font-mono text-zinc-500 px-2.5 py-1 rounded-md border border-white/10">Placeholder</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Contact Form -->
+          <div class="lg:col-span-7 reveal reveal-delay-1">
+            <form id="contact-form" class="spotlight-card rounded-3xl p-7 sm:p-10 space-y-6" novalidate>
+              <div class="flex items-center justify-between border-b border-white/[0.07] pb-4">
+                <h3 class="text-lg font-semibold text-white">Compose a Message</h3>
+                <span class="text-xs font-mono text-accentChampagne">Direct Email via EmailJS</span>
+              </div>
+
+              <!-- Honeypot Field for Basic Bot Protection (Hidden from Real Users) -->
+              <div class="hidden" aria-hidden="true">
+                <label for="contact-website">Website</label>
+                <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off" />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label for="contact-name" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Your Name</label>
+                  <input type="text" id="contact-name" name="name" required autocomplete="name" placeholder="Enter your name" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-accentChampagne transition-colors" />
+                </div>
+                <div>
+                  <label for="contact-email" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Your Email</label>
+                  <input type="email" id="contact-email" name="email" required autocomplete="email" placeholder="name@example.com" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-accentChampagne transition-colors" />
+                </div>
+              </div>
+
+              <div>
+                <label for="contact-subject" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Subject</label>
+                <input type="text" id="contact-subject" name="subject" required placeholder="Project inquiry, collaboration, or translation" class="w-full px-4 py-3.5 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-accentChampagne transition-colors" />
+              </div>
+
+              <div>
+                <label for="contact-message" class="block text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">Message</label>
+                <textarea id="contact-message" name="message" rows="5" required placeholder="Write your message here..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian/80 border border-white/10 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-accentChampagne transition-colors resize-y"></textarea>
+              </div>
+
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-1">
+                <p class="text-xs text-zinc-500">
+                  Messages are delivered to my connected Gmail inbox via EmailJS.
+                </p>
+                <button id="contact-submit-btn" type="submit" class="shrink-0 inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-accentChampagne text-obsidian font-semibold text-sm hover:bg-white transition-all duration-300 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                  <span id="contact-submit-label">Send Message</span>
+                  <svg id="contact-submit-icon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Status Notification Area (Success or Error) -->
+              <div id="form-status" class="hidden rounded-2xl p-4 text-sm leading-relaxed" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="border-t border-white/[0.06] py-10 bg-obsidian relative z-10">
+    <div class="max-w-7xl mx-auto px-6 sm:px-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
+      <div class="flex items-center gap-3">
+        <span class="font-serif italic text-base text-accentChampagne">H.</span>
+        <span>&copy; <span id="current-year"></span> Hasmik Vardazaryan. All rights reserved.</span>
+      </div>
+      <div class="flex items-center gap-6 font-mono text-[11px]">
+        <a href="#top" class="hover:text-accentChampagne transition-colors">Back to Top &uarr;</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== PROJECT DETAILS MODAL ==================== -->
+  <div id="project-modal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <!-- Backdrop -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-obsidian/85 backdrop-blur-xl transition-opacity"></div>
+
+    <!-- Modal Panel -->
+    <div class="relative z-10 w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl border border-white/15 bg-charcoal shadow-2xl p-6 sm:p-9 space-y-6">
+      <!-- Top Bar -->
+      <div class="flex items-start justify-between gap-4 border-b border-white/10 pb-5">
+        <div>
+          <div class="flex flex-wrap items-center gap-2.5 mb-2">
+            <span id="modal-category" class="text-xs font-mono uppercase tracking-widest text-accentChampagne"></span>
+            <span id="modal-featured-badge" class="hidden text-[10px] font-mono uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-accentChampagne/15 text-accentChampagne border border-accentChampagne/30">
+              Featured Project
+            </span>
+          </div>
+          <h3 id="modal-title" class="text-2xl sm:text-3xl font-semibold text-white"></h3>
+        </div>
+        <button id="modal-close-btn" type="button" class="p-2.5 rounded-xl border border-white/10 bg-white/[0.03] text-zinc-400 hover:text-white hover:border-white/25 transition-colors cursor-pointer" aria-label="Close project details">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Project Screenshot (Automatically hidden if image is missing or not provided) -->
+      <div id="modal-image-wrapper" class="hidden rounded-2xl overflow-hidden border border-white/10 bg-obsidian">
+        <img id="modal-image" src="" alt="" class="w-full max-h-[360px] object-cover object-top" />
+      </div>
+
+      <!-- Overview & Detailed Description -->
+      <div class="space-y-3">
+        <h4 class="text-xs font-mono uppercase tracking-widest text-zinc-400">Project Overview</h4>
+        <p id="modal-details" class="text-sm sm:text-base text-zinc-300 leading-relaxed"></p>
+      </div>
+
+      <!-- Key Features List (Populated from project.features) -->
+      <div id="modal-features-section" class="space-y-3">
+        <h4 class="text-xs font-mono uppercase tracking-widest text-zinc-400">Main Features</h4>
+        <ul id="modal-features" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-sm text-zinc-300"></ul>
+      </div>
+
+      <!-- Technologies Used -->
+      <div class="space-y-3">
+        <h4 class="text-xs font-mono uppercase tracking-widest text-zinc-400">Technologies Used</h4>
+        <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Action Links (Live Preview & GitHub Repository when available) -->
+      <div id="modal-links" class="pt-4 border-t border-white/10 flex flex-wrap items-center gap-3"></div>
+    </div>
+  </div>
+
+  <!-- Official EmailJS Browser SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <!-- Portfolio Scripts -->
+  <script src="js/projects.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
